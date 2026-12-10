@@ -1,5 +1,5 @@
 import { Ratelimit } from "@upstash/ratelimit";
-import { Redis } from "@upstash/redis";
+import { Redis } from "@upstash/redis/cloudflare";
 import { z } from "zod";
 
 export const BD_PHONE_REGEX = /^01[3-9]\d{8}$/;

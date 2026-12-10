@@ -26,19 +26,23 @@ export interface ShippingRates {
 }
 
 export async function getShippingRates(): Promise<ShippingRates> {
-  const row = await db.query.siteSettings.findFirst({
-    where: eq(siteSettings.key, "shipping_rates"),
-  });
+  try {
+    const row = await db.query.siteSettings.findFirst({
+      where: eq(siteSettings.key, "shipping_rates"),
+    });
 
-  if (!row) {
-    return {
-      insideDhakaMinor: 7000,
-      outsideDhakaMinor: 13000,
-      freeDeliveryThresholdMinor: null,
-    };
+    if (row) {
+      return JSON.parse(row.valueJson) as ShippingRates;
+    }
+  } catch {
+    // Fallback when DB is not yet provisioned
   }
 
-  return JSON.parse(row.valueJson) as ShippingRates;
+  return {
+    insideDhakaMinor: 7000,
+    outsideDhakaMinor: 13000,
+    freeDeliveryThresholdMinor: null,
+  };
 }
 
 /**

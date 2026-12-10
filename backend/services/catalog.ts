@@ -120,11 +120,17 @@ export async function getLiveProductBySlug(slug: string) {
 }
 
 export async function getLiveApprovedReviews(productId: string) {
-  return db
-    .select()
-    .from(reviews)
-    .where(and(eq(reviews.productId, productId), eq(reviews.isApproved, true)))
-    .orderBy(desc(reviews.createdAt));
+  try {
+    return await db
+      .select()
+      .from(reviews)
+      .where(
+        and(eq(reviews.productId, productId), eq(reviews.isApproved, true))
+      )
+      .orderBy(desc(reviews.createdAt));
+  } catch {
+    return [];
+  }
 }
 
 export const CATEGORY_HERO_IMAGES: Record<string, string> = {
@@ -135,56 +141,99 @@ export const CATEGORY_HERO_IMAGES: Record<string, string> = {
 };
 
 export async function getLiveCategories() {
-  const rows = await db
-    .select({
-      id: categories.id,
-      slug: categories.slug,
-      locale: categoryTranslations.locale,
-      name: categoryTranslations.name,
-      description: categoryTranslations.description,
-    })
-    .from(categories)
-    .innerJoin(
-      categoryTranslations,
-      eq(categories.id, categoryTranslations.categoryId)
-    )
-    .where(and(eq(categories.isActive, true), isNull(categories.deletedAt)))
-    .orderBy(asc(categories.sortOrder));
+  try {
+    const rows = await db
+      .select({
+        id: categories.id,
+        slug: categories.slug,
+        locale: categoryTranslations.locale,
+        name: categoryTranslations.name,
+        description: categoryTranslations.description,
+      })
+      .from(categories)
+      .innerJoin(
+        categoryTranslations,
+        eq(categories.id, categoryTranslations.categoryId)
+      )
+      .where(and(eq(categories.isActive, true), isNull(categories.deletedAt)))
+      .orderBy(asc(categories.sortOrder));
 
-  const map = new Map<
-    string,
-    {
-      id: string;
-      slug: string;
-      nameBn: string;
-      nameEn: string;
-      descBn: string;
-      descEn: string;
-      heroImage: string;
+    const map = new Map<
+      string,
+      {
+        id: string;
+        slug: string;
+        nameBn: string;
+        nameEn: string;
+        descBn: string;
+        descEn: string;
+        heroImage: string;
+      }
+    >();
+    for (const r of rows) {
+      const existing = map.get(r.id) ?? {
+        id: r.id,
+        slug: r.slug,
+        nameBn: r.slug,
+        nameEn: r.slug,
+        descBn: "",
+        descEn: "",
+        heroImage:
+          CATEGORY_HERO_IMAGES[r.slug] ?? "/images/categories/islamic-caps.jpg",
+      };
+      if (r.locale === "bn") {
+        existing.nameBn = r.name;
+        existing.descBn = r.description ?? "";
+      }
+      if (r.locale === "en") {
+        existing.nameEn = r.name;
+        existing.descEn = r.description ?? "";
+      }
+      map.set(r.id, existing);
     }
-  >();
-  for (const r of rows) {
-    const existing = map.get(r.id) ?? {
-      id: r.id,
-      slug: r.slug,
-      nameBn: r.slug,
-      nameEn: r.slug,
-      descBn: "",
-      descEn: "",
-      heroImage:
-        CATEGORY_HERO_IMAGES[r.slug] ?? "/images/categories/islamic-caps.jpg",
-    };
-    if (r.locale === "bn") {
-      existing.nameBn = r.name;
-      existing.descBn = r.description ?? "";
-    }
-    if (r.locale === "en") {
-      existing.nameEn = r.name;
-      existing.descEn = r.description ?? "";
-    }
-    map.set(r.id, existing);
+    if (map.size > 0) return Array.from(map.values());
+  } catch {
+    // Fallback when DB is not yet provisioned
   }
-  return Array.from(map.values());
+
+  return [
+    {
+      id: "cat_islamic_caps",
+      slug: "islamic-caps",
+      nameBn: "ইসলামিক টুপি",
+      nameEn: "Islamic Caps",
+      descBn: "হাতে বাছাই করা প্রিমিয়াম এমব্রয়ডারি ইসলামিক ক্যাপ কালেকশন।",
+      descEn: "Finely embroidered Islamic prayer and lifestyle caps.",
+      heroImage: "/images/categories/islamic-caps.jpg",
+    },
+    {
+      id: "cat_afghani_shirts",
+      slug: "afghani-shirts",
+      nameBn: "আফগানি শার্ট",
+      nameEn: "Afghani Shirts",
+      descBn: "ঐতিহ্যবাহী নকশা ও আরামদায়ক ফেব্রিকে তৈরি প্রিমিয়াম আফগানি শার্ট।",
+      descEn: "Traditional Afghani shirts crafted with breathable fabrics.",
+      heroImage: "/images/categories/afghani-shirts.jpg",
+    },
+    {
+      id: "cat_afghan_star",
+      slug: "afghan-star-collection",
+      nameBn: "আফগান স্টার কালেকশন",
+      nameEn: "Afghan Star Collection",
+      descBn: "AS-SAFI-এর সিগনেচার এক্সক্লুসিভ আফগান স্টার সিরিজ।",
+      descEn: "AS-SAFI signature Afghan Star exclusive series.",
+      heroImage: "/images/categories/afghan-pakol.jpg",
+    },
+    {
+      id: "cat_islamic_clothing",
+      slug: "islamic-clothing",
+      nameBn: "ইসলামিক পোশাক",
+      nameEn: "Islamic Clothing",
+      descBn: "সুন্নাহসম্মত ও মার্জিত পাঞ্জাবি, জুব্বা এবং ঐতিহ্যবাহী পোশাক।",
+      descEn: "Modest, dignified Panjabi, Jubbah, and traditional wear.",
+      heroImage: "/images/categories/prayer-mat.jpg",
+    },
+  ];
 }
 
 export async function getLiveCategoryPageData(slug: string) {
@@ -192,14 +241,32 @@ export async function getLiveCategoryPageData(slug: string) {
   const category = allCategories.find((c) => c.slug === slug) ?? null;
   if (!category) return null;
 
-  const links = await db
-    .select({ productId: productCategories.productId })
-    .from(productCategories)
-    .where(eq(productCategories.categoryId, category.id));
-
-  const allowedIds = new Set(links.map((l) => l.productId));
   const allProducts = await getLiveStorefrontProducts();
-  const categoryProducts = allProducts.filter((p) => allowedIds.has(p.id));
+
+  try {
+    const links = await db
+      .select({ productId: productCategories.productId })
+      .from(productCategories)
+      .where(eq(productCategories.categoryId, category.id));
+
+    if (links.length > 0) {
+      const allowedIds = new Set(links.map((l) => l.productId));
+      return {
+        category,
+        products: allProducts.filter((p) => allowedIds.has(p.id)),
+        allCategories,
+      };
+    }
+  } catch {
+    // Fallback filter by category name
+  }
+
+  const categoryProducts = allProducts.filter((p) => {
+    if (slug === "islamic-caps") return p.categoryEn === "Islamic Caps";
+    if (slug === "afghan-star-collection")
+      return p.categoryEn === "Afghan Star Collection";
+    return false;
+  });
 
   return {
     category,
