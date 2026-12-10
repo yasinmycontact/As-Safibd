@@ -1,0 +1,86 @@
+{
+  "brand": {
+    "name": "AS-SAFI",
+    "tagline": "Premium Islamic & Traditional Lifestyle Brand",
+    "description": "Finely crafted Islamic Caps, Afghan Star Collection, and traditional lifestyle essentials delivered across Bangladesh.",
+    "phone": "+8801614485883",
+    "email": "jubojubayer34@gmail.com",
+    "address": "Dhaka, Bangladesh"
+  },
+  "announcement": {
+    "text": "Nationwide Cash on Delivery (COD) Available • Order Hotline: +8801614485883"
+  },
+  "nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "categories": "Categories",
+    "trackOrder": "Track Order",
+    "about": "About Us",
+    "contact": "Contact",
+    "wishlist": "Wishlist",
+    "cart": "Cart",
+    "account": "Account",
+    "searchPlaceholder": "Search caps, Afghan Star..."
+  },
+  "hero": {
+    "badge": "New Collection 2026",
+    "title": "Refined Elegance Rooted in Tradition",
+    "subtitle": "Premium Islamic Caps and our signature Afghan Star Collection—delivered with care anywhere in Bangladesh.",
+    "ctaPrimary": "Shop Now",
+    "ctaSecondary": "Explore Collections"
+  },
+  "sections": {
+    "featuredCategories": "Featured Categories",
+    "featuredCategoriesSub": "Explore our signature collections",
+    "featuredProducts": "Featured Products",
+    "featuredProductsSub": "Handpicked craftsmanship for everyday and Jummah wear",
+    "newArrivals": "New Arrivals",
+    "newArrivalsSub": "Freshly crafted designs just added",
+    "bestSellers": "Best Sellers",
+    "bestSellersSub": "Most loved by our customers across Bangladesh",
+    "viewAll": "View All",
+    "addToCart": "Add to Cart",
+    "added": "Added",
+    "reviewsTitle": "What Our Customers Say",
+    "reviewsSub": "Trusted by buyers across Bangladesh",
+    "newsletterTitle": "Stay Updated on New Drops",
+    "newsletterSub": "Subscribe for early access to new collections and exclusive offers.",
+    "newsletterPlaceholder": "Enter your email...",
+    "newsletterBtn": "Subscribe",
+    "newsletterSuccess": "Thank you! You are subscribed."
+  },
+  "promo": {
+    "badge": "Signature Series",
+    "title": "Afghan Star Exclusive Collection",
+    "subtitle": "Precision stitching, breathable comfort, and timeless dignity in every piece.",
+    "cta": "Order Now"
+  },
+  "benefits": {
+    "codTitle": "Cash on Delivery",
+    "codDesc": "Pay conveniently at your doorstep when you receive your parcel.",
+    "shippingTitle": "Fast Nationwide Delivery",
+    "shippingDesc": "Reliable parcel delivery across Bangladesh via Steadfast Courier.",
+    "qualityTitle": "Authentic Quality",
+    "qualityDesc": "Every item is inspected for stitching, fabric, and finish.",
+    "supportTitle": "Direct Support",
+    "supportDesc": "Reach us anytime at +8801614485883."
+  },
+  "footer": {
+    "quickLinks": "Quick Links",
+    "policies": "Policies",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions",
+    "returnPolicy": "Return & Refund Policy",
+    "shippingPolicy": "Shipping Policy",
+    "faq": "FAQ",
+    "founder": "Meet Our Founder",
+    "copyright": "© 2026 AS-SAFI. All rights reserved."
+  },
+  "common": {
+    "currency": "৳",
+    "loading": "Loading...",
+    "errorGeneric": "Something went wrong. Please try again.",
+    "notFound": "Page not found",
+    "backHome": "Back to Home"
+  }
+}
