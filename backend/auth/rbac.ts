@@ -1,6 +1,7 @@
 import { and, eq, inArray, isNull } from "drizzle-orm";
 import { db } from "@/database/index";
 import { permissions, rolePermissions, roles, userRoles, users } from "@/database/schema/index";
+import { isAdminGateUnlocked } from "@/backend/auth/adminGate";
 import { auth } from "@/backend/auth/auth";
 
 export class UnauthorizedError extends Error {
@@ -57,6 +58,16 @@ export async function requireSession() {
  * Enforces server-side DB RBAC permission check (Least Privilege).
  */
 export async function requirePermission(permissionSlug: string) {
+  if (await isAdminGateUnlocked()) {
+    return {
+      id: "user_super_admin",
+      email: "jubojubayer34@gmail.com",
+      name: "AS-SAFI Super Admin",
+      isActive: true,
+      tokenVersion: 1,
+    };
+  }
+
   const user = await requireSession();
 
   const rows = await db
@@ -88,6 +99,17 @@ const ADMIN_ROLE_SLUGS = [
  * Regular customers have no entry in user_roles and are strictly blocked from /admin.
  */
 export async function requireAdminAccess() {
+  if (await isAdminGateUnlocked()) {
+    return {
+      id: "user_super_admin",
+      email: "jubojubayer34@gmail.com",
+      name: "AS-SAFI Super Admin",
+      isActive: true,
+      tokenVersion: 1,
+      roles: ["super_admin"],
+    };
+  }
+
   const user = await requireSession();
 
   const assignedRoles = await db

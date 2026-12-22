@@ -1,4 +1,5 @@
 import { and, desc, eq, isNull } from "drizzle-orm";
+import { isAdminGateUnlocked } from "@/backend/auth/adminGate";
 import { requireAdminAccess } from "@/backend/auth/rbac";
 import {
   getAnnouncementText,
@@ -23,6 +24,10 @@ import AdminDashboardView from "@/frontend/pages/AdminDashboardView";
 export const dynamic = "force-dynamic";
 
 export default async function AdminDashboardPage() {
+  if (!(await isAdminGateUnlocked())) {
+    return null;
+  }
+
   const admin = await requireAdminAccess();
 
   const [

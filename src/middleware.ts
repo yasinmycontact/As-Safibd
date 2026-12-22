@@ -5,13 +5,6 @@ import { checkRateLimit, getClientIp } from "@/backend/security/security";
 
 const intlMiddleware = createMiddleware(routing);
 
-function hasSessionCookie(request: NextRequest): boolean {
-  return Boolean(
-    request.cookies.get("__Host-authjs.session-token")?.value ||
-      request.cookies.get("authjs.session-token")?.value
-  );
-}
-
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const ip = getClientIp(request.headers);
@@ -28,7 +21,7 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // 2. Admin routes: Auth cookie check + Rate limit (outside [locale])
+  // 2. Admin routes: Rate limit + skip next-intl (AdminLayout enforces password gate)
   if (pathname.startsWith("/admin")) {
     const rl = await checkRateLimit(`admin:${ip}`, 60, 60_000);
     if (!rl.success) {
@@ -36,12 +29,6 @@ export async function middleware(request: NextRequest) {
         { error: "Too many requests" },
         { status: 429 }
       );
-    }
-
-    if (!hasSessionCookie(request)) {
-      const loginUrl = new URL("/login", request.url);
-      loginUrl.searchParams.set("callbackUrl", pathname);
-      return NextResponse.redirect(loginUrl);
     }
 
     return NextResponse.next();
