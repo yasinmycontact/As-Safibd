@@ -5,6 +5,9 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
+    "build:cf": "opennextjs-cloudflare build",
+    "preview:cf": "opennextjs-cloudflare preview",
+    "deploy:cf": "opennextjs-cloudflare deploy",
     "start": "next start",
     "lint": "eslint"
   },
@@ -20,7 +23,7 @@
     "drizzle-orm": "^0.45.4",
     "isomorphic-dompurify": "^4.10.0",
     "lucide-react": "^1.88.0",
-    "next": "15.5.29",
+    "next": "^15.5.31",
     "next-auth": "^5.0.0-beta.32",
     "next-intl": "^4.16.4",
     "otplib": "^13.6.0",
@@ -34,6 +37,7 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
+    "@opennextjs/cloudflare": "^1.21.2",
     "@tailwindcss/postcss": "^4",
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^22.20.7",
@@ -41,10 +45,11 @@
     "@types/react-dom": "^19",
     "drizzle-kit": "^0.31.11",
     "eslint": "^9",
-    "eslint-config-next": "15.5.29",
+    "eslint-config-next": "^15.5.31",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
     "typescript": "^5",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.2"
   }
 }

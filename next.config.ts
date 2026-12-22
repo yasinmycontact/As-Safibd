@@ -22,6 +22,7 @@ const nextConfig: NextConfig = {
     "bcryptjs",
   ],
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
