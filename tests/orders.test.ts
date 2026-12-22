@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { calculateBundleSubtotalMinor } from "@/backend/services/orders";
+import {
+  calculateBundleSubtotalMinor,
+  calculateCartSubtotalMinor,
+} from "@/backend/services/orders";
 import { mapSteadfastToOrderStatus } from "@/backend/services/steadfast";
 
 describe("AS-SAFI Bundle Pricing", () => {
@@ -9,6 +12,16 @@ describe("AS-SAFI Bundle Pricing", () => {
     expect(calculateBundleSubtotalMinor(2)).toBe(30000); // 300 BDT bundle
     expect(calculateBundleSubtotalMinor(3)).toBe(45000); // 450 BDT
     expect(calculateBundleSubtotalMinor(4)).toBe(60000); // 600 BDT
+  });
+
+  it("applies bundle discount only to 200 BDT caps and preserves non-cap prices", () => {
+    const res = calculateCartSubtotalMinor([
+      { priceMinor: 20000, quantity: 2 }, // 2 caps -> 300 BDT (30000)
+      { priceMinor: 85000, quantity: 1 }, // 1 Pakol -> 850 BDT (85000)
+    ]);
+    expect(res.bundleCapQty).toBe(2);
+    expect(res.nonBundleMinor).toBe(85000);
+    expect(res.subtotalMinor).toBe(115000); // 1150 BDT total
   });
 });
 

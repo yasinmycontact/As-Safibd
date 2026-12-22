@@ -210,26 +210,26 @@ export default function AdminDashboardView({
 
       {/* 3. Add Product + Category Manager */}
       <div className="grid gap-6 lg:grid-cols-2">
-        <section className="rounded-2xl border border-border bg-background p-6">
+        <section className="min-w-0 rounded-2xl border border-border bg-background p-4 sm:p-6">
           <h2 className="text-lg font-bold">Add New Product</h2>
           <form action={adminCreateProductAction} className="mt-4 space-y-3">
             <input
               required
               name="nameBn"
               placeholder="পণ্যের নাম (বাংলা) *"
-              className="w-full rounded-xl border border-border bg-surface px-3 py-2 text-sm"
+              className="w-full min-w-0 rounded-xl border border-border bg-surface px-3 py-2 text-sm"
             />
             <input
               name="nameEn"
               placeholder="Product Name (English)"
-              className="w-full rounded-xl border border-border bg-surface px-3 py-2 text-sm"
+              className="w-full min-w-0 rounded-xl border border-border bg-surface px-3 py-2 text-sm"
             />
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
               <input
                 required
                 name="sku"
                 placeholder="SKU (AS-CAP-21)"
-                className="rounded-xl border border-border bg-surface px-3 py-2 text-sm"
+                className="w-full min-w-0 rounded-xl border border-border bg-surface px-3 py-2 text-sm"
               />
               <input
                 required
@@ -237,7 +237,7 @@ export default function AdminDashboardView({
                 name="priceBdt"
                 defaultValue={200}
                 placeholder="Price ৳"
-                className="rounded-xl border border-border bg-surface px-3 py-2 text-sm"
+                className="w-full min-w-0 rounded-xl border border-border bg-surface px-3 py-2 text-sm"
               />
               <input
                 required
@@ -245,13 +245,13 @@ export default function AdminDashboardView({
                 name="stockQty"
                 defaultValue={25}
                 placeholder="Stock"
-                className="rounded-xl border border-border bg-surface px-3 py-2 text-sm"
+                className="w-full min-w-0 rounded-xl border border-border bg-surface px-3 py-2 text-sm"
               />
             </div>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               <select
                 name="categoryId"
-                className="rounded-xl border border-border bg-surface px-3 py-2 text-sm"
+                className="w-full min-w-0 rounded-xl border border-border bg-surface px-3 py-2 text-sm"
               >
                 {categoriesList.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -262,7 +262,7 @@ export default function AdminDashboardView({
               <input
                 name="imageUrl"
                 placeholder="/images/products/cap-01.webp"
-                className="rounded-xl border border-border bg-surface px-3 py-2 text-sm"
+                className="w-full min-w-0 rounded-xl border border-border bg-surface px-3 py-2 text-sm"
               />
             </div>
             <button
@@ -274,24 +274,27 @@ export default function AdminDashboardView({
           </form>
         </section>
 
-        <section className="rounded-2xl border border-border bg-background p-6">
+        <section className="min-w-0 rounded-2xl border border-border bg-background p-4 sm:p-6">
           <h2 className="text-lg font-bold">Categories &amp; Coupons</h2>
-          <form action={adminCreateCategoryAction} className="mt-4 flex gap-2">
+          <form
+            action={adminCreateCategoryAction}
+            className="mt-4 flex flex-wrap gap-2 sm:flex-nowrap"
+          >
             <input
               required
               name="nameBn"
               placeholder="ক্যাটাগরি (বাংলা)"
-              className="flex-1 rounded-xl border border-border bg-surface px-3 py-2 text-xs"
+              className="min-w-0 flex-1 rounded-xl border border-border bg-surface px-3 py-2 text-xs"
             />
             <input
               required
               name="slug"
               placeholder="slug"
-              className="w-28 rounded-xl border border-border bg-surface px-3 py-2 text-xs"
+              className="w-full min-w-0 rounded-xl border border-border bg-surface px-3 py-2 text-xs sm:w-28"
             />
             <button
               type="submit"
-              className="rounded-xl bg-primary px-3 py-2 text-xs font-bold text-white"
+              className="shrink-0 rounded-xl bg-primary px-3 py-2 text-xs font-bold text-white"
             >
               Add
             </button>
@@ -299,17 +302,17 @@ export default function AdminDashboardView({
 
           <form
             action={adminCreateCouponAction}
-            className="mt-4 grid grid-cols-4 gap-2 border-t border-border pt-4"
+            className="mt-4 grid grid-cols-2 gap-2 border-t border-border pt-4 sm:grid-cols-4"
           >
             <input
               required
               name="code"
               placeholder="CODE (SAFI10)"
-              className="rounded-xl border border-border bg-surface px-2.5 py-2 text-xs uppercase"
+              className="w-full min-w-0 rounded-xl border border-border bg-surface px-2.5 py-2 text-xs uppercase"
             />
             <select
               name="discountType"
-              className="rounded-xl border border-border bg-surface px-2 py-2 text-xs"
+              className="w-full min-w-0 rounded-xl border border-border bg-surface px-2 py-2 text-xs"
             >
               <option value="PERCENT">%</option>
               <option value="FIXED">৳</option>
@@ -319,11 +322,11 @@ export default function AdminDashboardView({
               type="number"
               name="discountValue"
               defaultValue={10}
-              className="rounded-xl border border-border bg-surface px-2.5 py-2 text-xs"
+              className="w-full min-w-0 rounded-xl border border-border bg-surface px-2.5 py-2 text-xs"
             />
             <button
               type="submit"
-              className="rounded-xl bg-primary px-3 py-2 text-xs font-bold text-white"
+              className="w-full rounded-xl bg-primary px-3 py-2 text-xs font-bold text-white"
             >
               Create
             </button>

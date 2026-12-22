@@ -5,6 +5,7 @@ import { useLocale } from "next-intl";
 import Image from "next/image";
 import Link from "next/link";
 import { useStorefrontStore } from "@/frontend/stores/cartStore";
+import { calculateCartSubtotalMinor } from "@/frontend/lib/pricing";
 
 export function CartDrawer({
   open,
@@ -22,12 +23,8 @@ export function CartDrawer({
   if (!open) return null;
 
   const totalQty = items.reduce((s, i) => s + i.quantity, 0);
-  const subtotalBdt =
-    totalQty === 0
-      ? 0
-      : totalQty === 1
-        ? 200
-        : 300 + (totalQty - 2) * 150;
+  const { subtotalMinor, bundleCapQty } = calculateCartSubtotalMinor(items);
+  const subtotalBdt = Math.round(subtotalMinor / 100);
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-xs">
@@ -50,7 +47,7 @@ export function CartDrawer({
         </div>
 
         <div className="flex-1 overflow-y-auto p-5">
-          {totalQty === 1 && (
+          {bundleCapQty === 1 && (
             <div className="mb-4 rounded-xl border border-accent/40 bg-amber-50 p-3 text-xs text-amber-950 dark:bg-amber-950/40 dark:text-amber-200">
               {locale === "en"
                 ? "Add 1 more cap to unlock the 2-Cap ৳300 Bundle!"

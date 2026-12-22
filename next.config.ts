@@ -9,7 +9,7 @@ const cspHeader = [
   "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://connect.facebook.net",
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self' data:",
-  "connect-src 'self' https://uploadthing.com https://*.uploadthing.com https://*.ingest.uploadthing.com https://*.ufs.sh https://challenges.cloudflare.com https://www.facebook.com https://connect.facebook.net",
+  "connect-src 'self' https://uploadthing.com https://*.uploadthing.com https://*.ingest.uploadthing.com https://*.ufs.sh https://challenges.cloudflare.com https://www.facebook.com https://connect.facebook.net https://graph.facebook.com https://*.a.run.app https://*.on.aws",
   "frame-src https://challenges.cloudflare.com",
   "frame-ancestors 'none'",
 ].join("; ");

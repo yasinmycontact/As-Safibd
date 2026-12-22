@@ -25,19 +25,19 @@ export default async function AdminLayout({
 
   return (
     <div className="min-h-screen bg-surface text-foreground">
-      <header className="border-b border-border bg-background px-6 py-3">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <BrandLogo sizeClass="h-10 w-10" />
-            <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
-              Admin (Super Admin)
+      <header className="border-b border-border bg-background px-4 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 sm:gap-4">
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+            <BrandLogo sizeClass="h-9 w-9 sm:h-10 sm:w-10" />
+            <span className="whitespace-nowrap rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-bold text-primary sm:px-3 sm:text-xs">
+              Admin <span className="hidden sm:inline">(Super Admin)</span>
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <Link
               href="/"
-              className="text-xs font-semibold text-muted hover:text-primary"
+              className="whitespace-nowrap text-xs font-semibold text-muted hover:text-primary"
             >
               View Storefront
             </Link>
@@ -52,7 +52,7 @@ export default async function AdminLayout({
             >
               <button
                 type="submit"
-                className="rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold hover:border-red-500 hover:text-red-600"
+                className="whitespace-nowrap rounded-xl border border-border bg-surface px-3 py-1.5 text-xs font-semibold hover:border-red-500 hover:text-red-600 sm:px-3.5 sm:py-2"
               >
                 Lock Admin
               </button>

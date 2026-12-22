@@ -9,6 +9,7 @@ import { Footer } from "@/frontend/components/Footer";
 import { Header } from "@/frontend/components/Header";
 import { MobileBottomNav } from "@/frontend/components/MobileBottomNav";
 import { useStorefrontStore } from "@/frontend/stores/cartStore";
+import { calculateCartSubtotalMinor } from "@/frontend/lib/pricing";
 
 export default function CartView() {
   const locale = useLocale();
@@ -20,13 +21,8 @@ export default function CartView() {
   const prefix = locale === "en" ? "/en" : "";
 
   const totalQty = items.reduce((sum, i) => sum + i.quantity, 0);
-  // AS-SAFI Bundle Pricing: 1 cap = 200 BDT; 2 caps = 300 BDT; each extra cap = 150 BDT
-  const subtotalBdt =
-    totalQty === 0
-      ? 0
-      : totalQty === 1
-        ? 200
-        : 300 + (totalQty - 2) * 150;
+  const { subtotalMinor, bundleCapQty } = calculateCartSubtotalMinor(items);
+  const subtotalBdt = Math.round(subtotalMinor / 100);
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
@@ -118,7 +114,7 @@ export default function CartView() {
               </h2>
               <div className="mt-4 space-y-2 text-sm">
                 <div className="flex justify-between text-muted">
-                  <span>{locale === "en" ? "Total Caps" : "মোট ক্যাপ"}</span>
+                  <span>{locale === "en" ? "Total Items" : "মোট আইটেম"}</span>
                   <span>{totalQty}</span>
                 </div>
                 <div className="flex justify-between font-bold text-foreground">
@@ -129,7 +125,7 @@ export default function CartView() {
                   </span>
                 </div>
               </div>
-              {totalQty === 1 && (
+              {bundleCapQty === 1 && (
                 <p className="mt-3 rounded-xl bg-amber-50 p-3 text-xs text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
                   {locale === "en"
                     ? "Add 1 more cap to unlock the ৳300 2-Cap Bundle!"

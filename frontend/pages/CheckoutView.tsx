@@ -13,6 +13,7 @@ import { MobileBottomNav } from "@/frontend/components/MobileBottomNav";
 import { TurnstileWidget } from "@/frontend/components/TurnstileWidget";
 import { BD_DIVISIONS_DISTRICTS } from "@/frontend/data/bdLocations";
 import { useStorefrontStore } from "@/frontend/stores/cartStore";
+import { calculateCartSubtotalMinor } from "@/frontend/lib/pricing";
 
 export default function CheckoutView({
   shippingRates,
@@ -47,12 +48,7 @@ export default function CheckoutView({
   } | null>(null);
 
   const totalQty = items.reduce((sum, i) => sum + i.quantity, 0);
-  const subtotalMinor =
-    totalQty === 0
-      ? 0
-      : totalQty === 1
-        ? 20000
-        : 30000 + (totalQty - 2) * 15000;
+  const { subtotalMinor } = calculateCartSubtotalMinor(items);
   const subtotalBdt = Math.round(subtotalMinor / 100);
 
   const insideBdt = Math.round((shippingRates?.insideDhakaMinor ?? 7000) / 100);

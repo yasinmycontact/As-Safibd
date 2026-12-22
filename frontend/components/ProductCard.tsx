@@ -111,7 +111,7 @@ export function ProductCard({ product }: { product: ShowcaseProduct }) {
           </h3>
         </Link>
 
-        <div className="mt-3 flex items-baseline gap-2">
+        <div className="mt-auto flex items-baseline gap-2 pt-3">
           <span className="text-base font-bold text-primary sm:text-lg">
             {common("currency")}
             {price}
@@ -128,7 +128,7 @@ export function ProductCard({ product }: { product: ShowcaseProduct }) {
           type="button"
           disabled={!product.inStock}
           onClick={handleAdd}
-          className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-xs font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:bg-muted/40 disabled:text-muted sm:text-sm"
+          className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-xs font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:bg-muted/40 disabled:text-muted sm:text-sm"
         >
           {!product.inStock ? (
             <span>{locale === "en" ? "Out of Stock" : "স্টক শেষ"}</span>

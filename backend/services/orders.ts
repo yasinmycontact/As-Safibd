@@ -45,15 +45,12 @@ export async function getShippingRates(): Promise<ShippingRates> {
   };
 }
 
-/**
- * AS-SAFI Cap Bundle Pricing (minor units: 100 = 1 BDT):
- * 1 cap = 200 BDT (20000), 2 caps = 300 BDT (30000), each extra cap = 150 BDT (15000).
- */
-export function calculateBundleSubtotalMinor(totalQty: number): number {
-  if (totalQty <= 0) return 0;
-  if (totalQty === 1) return 20000;
-  return 30000 + (totalQty - 2) * 15000;
-}
+import {
+  calculateBundleSubtotalMinor,
+  calculateCartSubtotalMinor,
+} from "@/frontend/lib/pricing";
+
+export { calculateBundleSubtotalMinor, calculateCartSubtotalMinor };
 
 export interface CreateOrderInput {
   userId?: string | null;
@@ -90,8 +87,12 @@ export async function createCodOrder(input: CreateOrderInput) {
     .where(inArray(products.id, productIds));
 
   const productMap = new Map(dbProducts.map((p) => [p.id, p]));
-  const totalQty = input.items.reduce((sum, i) => sum + i.quantity, 0);
-  const subtotalMinor = calculateBundleSubtotalMinor(totalQty);
+  const { subtotalMinor } = calculateCartSubtotalMinor(
+    input.items.map((item) => ({
+      priceMinor: productMap.get(item.productId)?.priceMinor ?? 20000,
+      quantity: item.quantity,
+    }))
+  );
 
   const isDhaka = input.district.trim().toLowerCase() === "dhaka" ||
     input.district.trim() === "ঢাকা";
